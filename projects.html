@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects – AFTA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="afta.css">
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="section-label">Projects &amp; Impact</div>
+  <h1>Our <span class="rainbow-text">Projects</span></h1>
+  <p>From grassroots initiatives to continental campaigns — AFTA's projects are delivering measurable, lasting change across Africa.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- IMPACT INFOGRAPHICS -->
+<section style="background:var(--dark)">
+  <div class="section-wrap">
+    <div class="section-label">Impact Dashboard</div>
+    <h2 class="section-title">By the <span class="rainbow-text">Numbers</span></h2>
+    <div class="counter-grid">
+      <div class="counter-cell">
+        <div class="counter-number rainbow-text" data-target="10000">0</div>
+        <div class="counter-label">Youth Served</div>
+      </div>
+      <div class="counter-cell">
+        <div class="counter-number rainbow-text" data-target="45">0</div>
+        <div class="counter-label">Programs Delivered</div>
+      </div>
+      <div class="counter-cell">
+        <div class="counter-number rainbow-text" data-target="30">0</div>
+        <div class="counter-label">Communities Reached</div>
+      </div>
+      <div class="counter-cell">
+        <div class="counter-number rainbow-text" data-target="80">0</div>
+        <div class="counter-label">Partner Organizations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ONGOING PROJECTS -->
+<section>
+  <div class="section-wrap">
+    <div class="section-label" style="margin-bottom:8px">🟢 Ongoing Projects</div>
+    <h2 class="section-title" style="margin-bottom:40px">Active <span class="rainbow-text">Initiatives</span></h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-status status-ongoing">Ongoing</div>
+        <h3>AfricaSkills 2025</h3>
+        <p>A 12-month skills development initiative targeting 2,000 youth across West Africa with digital, financial, and entrepreneurship training modules.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-status status-ongoing">Ongoing</div>
+        <h3>Women in Leadership Initiative</h3>
+        <p>Accelerating women's participation in governance and corporate leadership through coaching, placements, and advocacy campaigns in 6 countries.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-status status-ongoing">Ongoing</div>
+        <h3>AFTA Youth Union Network</h3>
+        <p>Building a cross-border coalition of 50+ youth unions to harmonize advocacy, co-create solutions, and amplify Africa's youth voice globally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPLETED PROJECTS -->
+<section style="background:var(--dark)">
+  <div class="section-wrap">
+    <div class="section-label" style="margin-bottom:8px">✅ Completed Projects</div>
+    <h2 class="section-title" style="margin-bottom:40px">Past <span class="rainbow-text">Achievements</span></h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-status status-complete">Completed</div>
+        <h3>Mentorship Match 2024</h3>
+        <p>Matched 500 youth with 100+ mentors across 8 industries over 6 months, resulting in 73% of participants securing new career opportunities.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-status status-complete">Completed</div>
+        <h3>Public Speaking Academy</h3>
+        <p>Trained 300 young Africans in public speaking, debate, and persuasive communication over 3 cohorts across Kenya, Uganda, and Tanzania.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-status status-complete">Completed</div>
+        <h3>Scholarship Mobilisation Drive</h3>
+        <p>Secured and channeled 45 fully-funded scholarships to deserving youth, with a combined value exceeding $2.3 million USD.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="afta-shell.js"></script>
+<script>
+const counters = document.querySelectorAll('.counter-number[data-target]');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.getAttribute('data-target'));
+    const isLarge = target >= 1000;
+    const displayTarget = isLarge ? target / 1000 : target;
+    const suffix = isLarge ? ',000+' : '+';
+    let current = 0;
+    const step = displayTarget / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, displayTarget);
+      el.textContent = Math.floor(current) + suffix;
+      if (current >= displayTarget) clearInterval(timer);
+    }, 16);
+    obs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => obs.observe(c));
+</script>
+</body>
+</html>

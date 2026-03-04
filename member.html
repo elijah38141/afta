@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership Application – AFTA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="afta.css">
+<style>
+  /* ── MEMBER PAGE SPECIFIC ── */
+  .member-hero {
+    text-align:center; padding:80px 32px 40px;
+    position:relative; overflow:hidden;
+  }
+  .member-glow {
+    position:absolute; width:600px; height:600px; border-radius:50%;
+    background:conic-gradient(from 0deg,#ff3b3b18,#ff7c0018,#ffd70018,#4dff9118,#00c8ff18,#7b5cff18,#ff4ddb18,#ff3b3b18);
+    filter:blur(60px); top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    animation:spin 25s linear infinite; pointer-events:none;
+  }
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .member-hero-content{position:relative;z-index:1}
+  .member-hero .section-label{margin-bottom:12px}
+  .member-hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,5vw,3.2rem);font-weight:900;
+    color:#fff;margin-bottom:16px;line-height:1.1;
+  }
+  .member-hero p{color:var(--muted);font-size:1rem;max-width:560px;margin:0 auto;line-height:1.7}
+
+  /* ── STEPPER ── */
+  .stepper-wrap{max-width:900px;margin:0 auto;padding:32px 32px 0}
+  .stepper{
+    display:flex;align-items:stretch;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:12px;overflow:hidden;position:relative;
+  }
+  .step{
+    flex:1;padding:14px 12px 12px;text-align:center;
+    cursor:pointer;transition:background 0.2s;
+    position:relative;border-right:1px solid var(--border);
+  }
+  .step:last-child{border-right:none}
+  .step:hover{background:rgba(255,255,255,0.03)}
+  .step-bar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--border)}
+  .step-fill{height:3px;width:0;transition:width 0.4s ease;border-radius:0}
+  .step.active .step-fill,.step.done .step-fill{width:100%}
+  .step-num{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px}
+  .step.active .step-num{color:#fff}
+  .step.done .step-num{color:var(--r4)}
+  .step-label{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em}
+  .step.active .step-label{color:#fff}
+  .step.done .step-label{color:var(--r4)}
+
+  /* ── FORM WRAP ── */
+  .form-wrap{max-width:900px;margin:0 auto;padding:28px 32px 80px}
+
+  /* ── SECTION PANEL ── */
+  .section-panel{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;overflow:hidden;margin-bottom:20px;
+    display:none;animation:fadeUp 0.4s ease;
+  }
+  .section-panel.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .section-head{
+    padding:24px 28px 20px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:16px;
+  }
+  .sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .section-head h2{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:#fff}
+  .section-head p{font-size:0.82rem;color:var(--muted);margin-top:2px}
+  .section-body{padding:28px}
+
+  /* ── FIELD ELEMENTS ── */
+  .fgroup{margin-bottom:22px}
+  .frow{display:grid;gap:18px;margin-bottom:22px}
+  .frow.two{grid-template-columns:1fr 1fr}
+  .frow.three{grid-template-columns:1fr 1fr 1fr}
+  label.flabel{
+    display:block;font-size:0.72rem;font-weight:600;
+    letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:8px;
+  }
+  label.flabel .req{color:var(--r1);margin-left:2px}
+  input[type=text],input[type=email],input[type=tel],
+  input[type=date],select,textarea{
+    width:100%;background:#1a1a2e;border:1px solid var(--border);
+    border-radius:8px;padding:13px 16px;color:#fff;
+    font-family:'DM Sans',sans-serif;font-size:0.95rem;
+    outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+    -webkit-appearance:none;appearance:none;
+  }
+  input:focus,select:focus,textarea:focus{
+    border-color:rgba(255,255,255,0.25);
+    box-shadow:0 0 0 3px rgba(123,92,255,0.12);
+  }
+  input::placeholder,textarea::placeholder{color:var(--muted)}
+  select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236a6a8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+    padding-right:36px;cursor:pointer;
+  }
+  textarea{height:100px;resize:vertical;line-height:1.6}
+
+  /* ── CHECKBOX / RADIO ITEMS ── */
+  .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:4px}
+  .cg.two{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .cg.inline{display:flex;flex-wrap:wrap;gap:10px}
+  .ci{
+    display:flex;align-items:center;gap:10px;
+    background:#1a1a2e;border:1px solid var(--border);
+    border-radius:8px;padding:11px 14px;cursor:pointer;
+    transition:border-color 0.2s,background 0.2s;user-select:none;
+  }
+  .ci:hover{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.04)}
+  .ci input{display:none}
+  .cbox{
+    width:18px;height:18px;border-radius:4px;
+    border:1.5px solid rgba(255,255,255,0.12);background:var(--card);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    transition:all 0.2s;font-size:11px;
+  }
+  .rbox{
+    width:18px;height:18px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.12);background:var(--card);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    transition:all 0.2s;
+  }
+  .rdot{width:8px;height:8px;border-radius:50%;display:none}
+  .ci input[type=checkbox]:checked ~ .cbox{background:var(--r4);border-color:transparent;color:#000}
+  .ci.checked{border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.04)}
+  .ci input[type=radio]:checked ~ .rbox{border-color:var(--r4)}
+  .ci input[type=radio]:checked ~ .rbox .rdot{display:block;background:var(--r4)}
+  /* Per-pillar color radio */
+  .rb1 input:checked~.rbox{border-color:var(--r1)} .rb1 input:checked~.rbox .rdot{background:var(--r1)}
+  .rb2 input:checked~.rbox{border-color:var(--r2)} .rb2 input:checked~.rbox .rdot{background:var(--r2)}
+  .rb3 input:checked~.rbox{border-color:var(--r3)} .rb3 input:checked~.rbox .rdot{background:var(--r3)}
+  .rb4 input:checked~.rbox{border-color:var(--r4)} .rb4 input:checked~.rbox .rdot{background:var(--r4)}
+  .rb5 input:checked~.rbox{border-color:var(--r5)} .rb5 input:checked~.rbox .rdot{background:var(--r5)}
+  .rb6 input:checked~.rbox{border-color:var(--r6)} .rb6 input:checked~.rbox .rdot{background:var(--r6)}
+  .ctext{font-size:0.88rem;font-weight:500;color:var(--text);line-height:1.3}
+  .fdivider{height:1px;background:var(--border);margin:24px 0}
+  .inline-field{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .inline-field label{font-size:0.82rem;color:var(--muted);white-space:nowrap}
+  .inline-field input{flex:1}
+
+  /* ── DECLARATION ── */
+  .decl-box{
+    background:#1a1a2e;border:1px solid var(--border);
+    border-radius:10px;padding:28px;position:relative;overflow:hidden;
+  }
+  .decl-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--rainbow)}
+  .decl-text{font-size:0.92rem;line-height:1.85;color:var(--text);margin-bottom:24px}
+  .decl-text strong{color:#fff}
+
+  /* ── OFFICIAL USE BOX ── */
+  .official-box{
+    background:rgba(10,10,20,0.8);border:1px solid rgba(123,92,255,0.2);
+    border-radius:10px;padding:24px;
+  }
+  .official-tag{
+    display:inline-flex;align-items:center;gap:8px;padding:4px 12px;
+    border-radius:100px;background:rgba(123,92,255,0.15);color:var(--r6);
+    font-size:0.7rem;font-weight:700;letter-spacing:0.15em;
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  .official-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  /* ── NAV BUTTONS ── */
+  .fnav{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:28px;flex-wrap:wrap;gap:12px;
+  }
+  .btn-next{background:var(--rainbow);color:#000;box-shadow:0 0 24px rgba(123,92,255,0.25)}
+  .btn-next:hover{transform:translateY(-2px);box-shadow:0 6px 32px rgba(123,92,255,0.4)}
+  .btn-prev{background:transparent;color:var(--muted);border:1px solid var(--border)}
+  .btn-prev:hover{color:#fff;border-color:rgba(255,255,255,0.25)}
+  .btn-submit{
+    background:var(--rainbow);color:#000;padding:16px 48px;
+    font-size:0.95rem;box-shadow:0 0 32px rgba(77,255,145,0.2);
+  }
+  .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(77,255,145,0.35)}
+  .step-ind{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--muted)}
+  .fbtn{
+    padding:14px 36px;border-radius:8px;font-weight:600;font-size:0.88rem;
+    letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;border:none;
+    transition:all 0.2s;font-family:'DM Sans',sans-serif;
+  }
+
+  /* ── SUCCESS ── */
+  #success-screen{display:none;text-align:center;padding:80px 32px;max-width:600px;margin:0 auto;animation:fadeUp 0.5s ease}
+  #success-screen.on{display:block}
+  .sicon{font-size:4rem;margin-bottom:24px;animation:popIn 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+  @keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+  .stitle{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#fff;margin-bottom:12px}
+  .ssub{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:32px}
+  .sref{
+    display:inline-block;padding:12px 24px;
+    background:var(--card);border:1px solid var(--border);border-radius:8px;
+    font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--r4);
+    letter-spacing:0.1em;margin-bottom:32px;
+  }
+
+  @media(max-width:640px){
+    .frow.two,.frow.three{grid-template-columns:1fr}
+    .official-grid{grid-template-columns:1fr}
+    .step-label{display:none}
+    .form-wrap{padding:20px 16px 60px}
+    .section-body{padding:20px}
+    .stepper-wrap{padding:20px 16px 0}
+    .member-hero{padding:60px 20px 30px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="member-hero">
+  <div class="member-glow"></div>
+  <div class="member-hero-content">
+    <div class="section-label">Assets for Transformation Africa</div>
+    <h1>New Member <span class="rainbow-text">Application</span></h1>
+    <p>Complete all sections carefully. All information is treated with strict confidentiality and reviewed by the AFTA Membership Committee within 14 working days.</p>
+  </div>
+</div>
+
+<!-- STEPPER -->
+<div class="stepper-wrap">
+  <div class="stepper" id="stepper">
+    <div class="step active" onclick="goToStep(0)"><div class="step-bar"><div class="step-fill" style="background:var(--r1)"></div></div><div class="step-num">01</div><div class="step-label">Personal</div></div>
+    <div class="step" onclick="goToStep(1)"><div class="step-bar"><div class="step-fill" style="background:var(--r2)"></div></div><div class="step-num">02</div><div class="step-label">Skills</div></div>
+    <div class="step" onclick="goToStep(2)"><div class="step-bar"><div class="step-fill" style="background:var(--r3)"></div></div><div class="step-num">03</div><div class="step-label">Alignment</div></div>
+    <div class="step" onclick="goToStep(3)"><div class="step-bar"><div class="step-fill" style="background:var(--r4)"></div></div><div class="step-num">04</div><div class="step-label">Values</div></div>
+    <div class="step" onclick="goToStep(4)"><div class="step-bar"><div class="step-fill" style="background:var(--r5)"></div></div><div class="step-num">05</div><div class="step-label">Commitment</div></div>
+    <div class="step" onclick="goToStep(5)"><div class="step-bar"><div class="step-fill" style="background:var(--r6)"></div></div><div class="step-num">06</div><div class="step-label">Safeguard</div></div>
+    <div class="step" onclick="goToStep(6)"><div class="step-bar"><div class="step-fill" style="background:var(--r7)"></div></div><div class="step-num">07</div><div class="step-label">Declaration</div></div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap">
+<form id="afta-form" novalidate>
+
+  <!-- ══ STEP 0 — Section A ══ -->
+  <div class="section-panel active" data-panel="0">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r1)"></div><div><h2>Section A — Personal / Institutional Details</h2><p>Provide your basic personal or institutional information</p></div></div>
+    <div class="section-body">
+      <div class="fgroup">
+        <label class="flabel">Full Name / Institution Name <span class="req">*</span></label>
+        <input type="text" name="full_name" placeholder="Enter your full legal name or institution name" required>
+      </div>
+      <div class="frow two">
+        <div>
+          <label class="flabel">Gender <span style="color:var(--muted);font-weight:400">(Optional)</span></label>
+          <div class="cg inline">
+            <label class="ci rb4"><input type="radio" name="gender" value="Male"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Male</span></label>
+            <label class="ci rb4"><input type="radio" name="gender" value="Female"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Female</span></label>
+            <label class="ci rb4"><input type="radio" name="gender" value="Prefer not to say"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Prefer not to say</span></label>
+          </div>
+        </div>
+        <div>
+          <label class="flabel">Age Range <span class="req">*</span></label>
+          <div class="cg inline">
+            <label class="ci rb5"><input type="radio" name="age_range" value="Under 18"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Under 18</span></label>
+            <label class="ci rb5"><input type="radio" name="age_range" value="18–25"><div class="rbox"><div class="rdot"></div></div><span class="ctext">18–25</span></label>
+            <label class="ci rb5"><input type="radio" name="age_range" value="26–35"><div class="rbox"><div class="rdot"></div></div><span class="ctext">26–35</span></label>
+            <label class="ci rb5"><input type="radio" name="age_range" value="36–45"><div class="rbox"><div class="rdot"></div></div><span class="ctext">36–45</span></label>
+            <label class="ci rb5"><input type="radio" name="age_range" value="46+"><div class="rbox"><div class="rdot"></div></div><span class="ctext">46+</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Nationality <span class="req">*</span></label>
+        <input type="text" name="nationality" placeholder="e.g. Kenyan, Ugandan, Nigerian..." required>
+      </div>
+      <div class="frow two">
+        <div class="fgroup" style="margin-bottom:0"><label class="flabel">Phone <span class="req">*</span></label><input type="tel" name="phone" placeholder="+254 700 000 000" required></div>
+        <div class="fgroup" style="margin-bottom:0"><label class="flabel">Email <span class="req">*</span></label><input type="email" name="email" placeholder="your@email.com" required></div>
+      </div>
+      <div class="fgroup" style="margin-top:22px">
+        <label class="flabel">Physical Address / Location <span class="req">*</span></label>
+        <input type="text" name="address" placeholder="City, Country" required>
+      </div>
+      <div class="fdivider"></div>
+      <div class="fgroup">
+        <label class="flabel">Membership Category <span class="req">*</span></label>
+        <div class="cg two">
+          <label class="ci rb1"><input type="radio" name="membership_category" value="Ordinary Member"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Ordinary Member</span></label>
+          <label class="ci rb1"><input type="radio" name="membership_category" value="Institutional Member"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Institutional Member</span></label>
+          <label class="ci rb1"><input type="radio" name="membership_category" value="Volunteer"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Volunteer</span></label>
+          <label class="ci rb1"><input type="radio" name="membership_category" value="Professional / Technical Member"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Professional / Technical Member</span></label>
+        </div>
+      </div>
+      <div class="fnav"><span class="step-ind">STEP 1 OF 7</span><button type="button" class="fbtn btn-next" onclick="nextStep()">Continue →</button></div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 1 — Section B ══ -->
+  <div class="section-panel" data-panel="1">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r2)"></div><div><h2>Section B — Education, Skills &amp; Experience</h2><p>Tell us about your background and what you bring to AFTA</p></div></div>
+    <div class="section-body">
+      <div class="frow two">
+        <div class="fgroup" style="margin-bottom:0">
+          <label class="flabel">Highest Level of Education <span class="req">*</span></label>
+          <select name="education">
+            <option value="" disabled selected>Select education level</option>
+            <option>Primary School</option><option>Secondary / High School</option>
+            <option>Diploma / Certificate</option><option>Bachelor's Degree</option>
+            <option>Master's Degree</option><option>PhD / Doctorate</option>
+            <option>Professional Qualification</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fgroup" style="margin-bottom:0">
+          <label class="flabel">Current Occupation <span class="req">*</span></label>
+          <input type="text" name="occupation" placeholder="e.g. Software Engineer, Entrepreneur...">
+        </div>
+      </div>
+      <div class="fdivider"></div>
+      <div class="fgroup">
+        <label class="flabel">Key Skills, Talents, or Expertise <span style="color:var(--muted);font-weight:400">(tick all that apply)</span></label>
+        <div class="cg">
+          <label class="ci"><input type="checkbox" name="skills" value="Leadership & Governance"><div class="cbox">✓</div><span class="ctext">Leadership &amp; Governance</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Mentorship & Coaching"><div class="cbox">✓</div><span class="ctext">Mentorship &amp; Coaching</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Entrepreneurship / Business"><div class="cbox">✓</div><span class="ctext">Entrepreneurship / Business</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Technology & Innovation"><div class="cbox">✓</div><span class="ctext">Technology &amp; Innovation</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Finance & Resource Mobilisation"><div class="cbox">✓</div><span class="ctext">Finance &amp; Resource Mobilisation</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Media & Communication"><div class="cbox">✓</div><span class="ctext">Media &amp; Communication</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Community Development"><div class="cbox">✓</div><span class="ctext">Community Development</span></label>
+          <label class="ci"><input type="checkbox" name="skills" value="Advocacy & Policy"><div class="cbox">✓</div><span class="ctext">Advocacy &amp; Policy</span></label>
+        </div>
+        <div class="inline-field" style="margin-top:10px"><label>Other:</label><input type="text" name="skills_other" placeholder="Describe additional skills..."></div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Previous Involvement in Community / Youth / Development Initiatives</label>
+        <textarea name="previous_involvement" placeholder="Briefly describe your experience..."></textarea>
+      </div>
+      <div class="fnav">
+        <button type="button" class="fbtn btn-prev" onclick="prevStep()">← Back</button>
+        <span class="step-ind">STEP 2 OF 7</span>
+        <button type="button" class="fbtn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2 — Section C ══ -->
+  <div class="section-panel" data-panel="2">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r3)"></div><div><h2>Section C — Alignment with AFTA</h2><p>Help us understand how you connect with AFTA's mission</p></div></div>
+    <div class="section-body">
+      <div class="fgroup">
+        <label class="flabel">How did you learn about AFTA?</label>
+        <div class="cg inline">
+          <label class="ci rb3"><input type="radio" name="how_heard" value="Social Media"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Social Media</span></label>
+          <label class="ci rb3"><input type="radio" name="how_heard" value="Friend"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Friend / Colleague</span></label>
+          <label class="ci rb3"><input type="radio" name="how_heard" value="Event"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Event</span></label>
+          <label class="ci rb3"><input type="radio" name="how_heard" value="Website"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Website</span></label>
+          <label class="ci rb3"><input type="radio" name="how_heard" value="Other"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Other</span></label>
+        </div>
+        <div class="inline-field" style="margin-top:10px"><label>If other:</label><input type="text" name="how_heard_other" placeholder="Please specify..."></div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">What attracts you to AFTA? <span class="req">*</span></label>
+        <textarea name="attraction" placeholder="Describe what draws you to AFTA — its mission, programs, values, or community..."></textarea>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">AFTA Focus Areas of Interest <span style="color:var(--muted);font-weight:400">(tick all that apply)</span></label>
+        <div class="cg">
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Leadership & Governance"><div class="cbox">✓</div><span class="ctext">Leadership &amp; Governance</span></label>
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Career Guidance & Mentorship"><div class="cbox">✓</div><span class="ctext">Career Guidance &amp; Mentorship</span></label>
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Innovation & Emerging Technologies"><div class="cbox">✓</div><span class="ctext">Innovation &amp; Emerging Technologies</span></label>
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Resource Mobilisation"><div class="cbox">✓</div><span class="ctext">Resource Mobilisation</span></label>
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Youth Inclusion & Advocacy"><div class="cbox">✓</div><span class="ctext">Youth Inclusion &amp; Advocacy</span></label>
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Public Speaking & Motivation"><div class="cbox">✓</div><span class="ctext">Public Speaking &amp; Motivation</span></label>
+          <label class="ci"><input type="checkbox" name="focus_areas" value="Partnerships & Linkages"><div class="cbox">✓</div><span class="ctext">Partnerships &amp; Linkages</span></label>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">How do you understand "asset-based transformation"? <span class="req">*</span></label>
+        <textarea name="asset_understanding" placeholder="Share your understanding of what it means to drive transformation using existing strengths and assets..."></textarea>
+      </div>
+      <div class="fnav">
+        <button type="button" class="fbtn btn-prev" onclick="prevStep()">← Back</button>
+        <span class="step-ind">STEP 3 OF 7</span>
+        <button type="button" class="fbtn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3 — Section D ══ -->
+  <div class="section-panel" data-panel="3">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r4)"></div><div><h2>Section D — Values &amp; Ethics</h2><p>Demonstrate your commitment to AFTA's ethical standards</p></div></div>
+    <div class="section-body">
+      <div class="fgroup">
+        <label class="flabel">AFTA Values That Resonate Most With You <span style="color:var(--muted);font-weight:400">(select up to three)</span></label>
+        <div class="cg two">
+          <label class="ci"><input type="checkbox" name="values" value="Integrity" class="vcheck"><div class="cbox">✓</div><span class="ctext">Integrity</span></label>
+          <label class="ci"><input type="checkbox" name="values" value="Accountability" class="vcheck"><div class="cbox">✓</div><span class="ctext">Accountability</span></label>
+          <label class="ci"><input type="checkbox" name="values" value="Inclusivity" class="vcheck"><div class="cbox">✓</div><span class="ctext">Inclusivity</span></label>
+          <label class="ci"><input type="checkbox" name="values" value="Transparency" class="vcheck"><div class="cbox">✓</div><span class="ctext">Transparency</span></label>
+          <label class="ci"><input type="checkbox" name="values" value="Innovation" class="vcheck"><div class="cbox">✓</div><span class="ctext">Innovation</span></label>
+          <label class="ci"><input type="checkbox" name="values" value="Pan-African Unity" class="vcheck"><div class="cbox">✓</div><span class="ctext">Pan-African Unity</span></label>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Describe a situation where you demonstrated ethical leadership or accountability <span class="req">*</span></label>
+        <textarea name="ethics_story" placeholder="Share a specific example — the situation, your actions, and the outcome..." style="height:120px"></textarea>
+      </div>
+      <div class="fdivider"></div>
+      <div class="fgroup">
+        <label class="flabel">Do you belong to any other organisation with similar objectives?</label>
+        <div class="cg inline">
+          <label class="ci rb4"><input type="radio" name="other_org" value="Yes"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Yes</span></label>
+          <label class="ci rb1"><input type="radio" name="other_org" value="No"><div class="rbox"><div class="rdot"></div></div><span class="ctext">No</span></label>
+        </div>
+        <div id="other-org-div" style="display:none;margin-top:12px">
+          <div class="inline-field"><label>If yes, specify:</label><input type="text" name="other_org_details" placeholder="Organisation name(s)..."></div>
+        </div>
+      </div>
+      <div class="fnav">
+        <button type="button" class="fbtn btn-prev" onclick="prevStep()">← Back</button>
+        <span class="step-ind">STEP 4 OF 7</span>
+        <button type="button" class="fbtn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 4 — Section E ══ -->
+  <div class="section-panel" data-panel="4">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r5)"></div><div><h2>Section E — Commitment &amp; Participation</h2><p>Indicate your level of commitment to AFTA's activities</p></div></div>
+    <div class="section-body">
+      <div class="fgroup">
+        <label class="flabel">Time Commitment to AFTA Activities <span class="req">*</span></label>
+        <div class="cg inline">
+          <label class="ci rb5"><input type="radio" name="time_commitment" value="Occasional"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Occasional</span></label>
+          <label class="ci rb5"><input type="radio" name="time_commitment" value="Monthly"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Monthly</span></label>
+          <label class="ci rb5"><input type="radio" name="time_commitment" value="Weekly"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Weekly</span></label>
+          <label class="ci rb5"><input type="radio" name="time_commitment" value="As Assigned"><div class="rbox"><div class="rdot"></div></div><span class="ctext">As Assigned</span></label>
+        </div>
+      </div>
+      <div class="fdivider"></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:#1a1a2e;border:1px solid var(--border);border-radius:10px;padding:20px">
+          <p style="font-size:0.92rem;color:var(--text);margin-bottom:14px;line-height:1.6">Are you willing to <strong style="color:#fff">volunteer your skills and time without financial gain</strong> when required?</p>
+          <div class="cg inline">
+            <label class="ci rb4"><input type="radio" name="volunteer_willing" value="Yes"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Yes, I am willing</span></label>
+            <label class="ci rb1"><input type="radio" name="volunteer_willing" value="No"><div class="rbox"><div class="rdot"></div></div><span class="ctext">No</span></label>
+          </div>
+        </div>
+        <div style="background:#1a1a2e;border:1px solid var(--border);border-radius:10px;padding:20px">
+          <p style="font-size:0.92rem;color:var(--text);margin-bottom:14px;line-height:1.6">Are you willing to <strong style="color:#fff">comply with AFTA's Constitution, Articles of Association, and Code of Conduct</strong>?</p>
+          <div class="cg inline">
+            <label class="ci rb4"><input type="radio" name="comply_constitution" value="Yes"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Yes, I comply</span></label>
+            <label class="ci rb1"><input type="radio" name="comply_constitution" value="No"><div class="rbox"><div class="rdot"></div></div><span class="ctext">No</span></label>
+          </div>
+        </div>
+        <div style="background:#1a1a2e;border:1px solid var(--border);border-radius:10px;padding:20px">
+          <p style="font-size:0.92rem;color:var(--text);margin-bottom:14px;line-height:1.6">Are you willing to <strong style="color:#fff">pay membership subscriptions and fulfill financial obligations</strong> as required?</p>
+          <div class="cg inline">
+            <label class="ci rb4"><input type="radio" name="pay_subscriptions" value="Yes"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Yes, I agree</span></label>
+            <label class="ci rb1"><input type="radio" name="pay_subscriptions" value="No"><div class="rbox"><div class="rdot"></div></div><span class="ctext">No</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="fnav">
+        <button type="button" class="fbtn btn-prev" onclick="prevStep()">← Back</button>
+        <span class="step-ind">STEP 5 OF 7</span>
+        <button type="button" class="fbtn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 5 — Sections F & G ══ -->
+  <div class="section-panel" data-panel="5">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r6)"></div><div><h2>Section F — Safeguarding + Section G — Referee</h2><p>Full transparency and an optional referee</p></div></div>
+    <div class="section-body">
+      <div class="fgroup">
+        <label class="flabel">Have you ever been dismissed, suspended, or disciplined for misconduct?</label>
+        <div class="cg inline">
+          <label class="ci rb1"><input type="radio" name="misconduct" value="Yes"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Yes</span></label>
+          <label class="ci rb4"><input type="radio" name="misconduct" value="No"><div class="rbox"><div class="rdot"></div></div><span class="ctext">No</span></label>
+        </div>
+        <div id="misconduct-div" style="display:none;margin-top:12px">
+          <textarea name="misconduct_details" placeholder="Please briefly explain the circumstances..."></textarea>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Do you have any conflict of interest that may affect your participation in AFTA?</label>
+        <div class="cg inline">
+          <label class="ci rb1"><input type="radio" name="conflict" value="Yes"><div class="rbox"><div class="rdot"></div></div><span class="ctext">Yes</span></label>
+          <label class="ci rb4"><input type="radio" name="conflict" value="No"><div class="rbox"><div class="rdot"></div></div><span class="ctext">No</span></label>
+        </div>
+        <div id="conflict-div" style="display:none;margin-top:12px">
+          <textarea name="conflict_details" placeholder="Please disclose the nature of the conflict of interest..."></textarea>
+        </div>
+      </div>
+      <div class="fdivider"></div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin-bottom:16px">
+        Section G — Referee <span style="color:var(--r4)">(Optional but Recommended)</span>
+      </div>
+      <div class="frow three">
+        <div class="fgroup" style="margin-bottom:0"><label class="flabel">Referee Name</label><input type="text" name="referee_name" placeholder="Full name"></div>
+        <div class="fgroup" style="margin-bottom:0"><label class="flabel">Relationship</label><input type="text" name="referee_relationship" placeholder="e.g. Mentor, Employer"></div>
+        <div class="fgroup" style="margin-bottom:0"><label class="flabel">Contact</label><input type="text" name="referee_contact" placeholder="Phone or email"></div>
+      </div>
+      <div class="fnav">
+        <button type="button" class="fbtn btn-prev" onclick="prevStep()">← Back</button>
+        <span class="step-ind">STEP 6 OF 7</span>
+        <button type="button" class="fbtn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 6 — Sections H & I ══ -->
+  <div class="section-panel" data-panel="6">
+    <div class="section-head"><div class="sec-dot" style="background:var(--r7)"></div><div><h2>Section H — Applicant Declaration</h2><p>Review, sign and submit your application</p></div></div>
+    <div class="section-body">
+      <div class="decl-box">
+        <p class="decl-text">
+          I, <strong id="decl-name">[Your Name]</strong>, declare that the information provided in this application is <strong>true, accurate, and correct</strong> to the best of my knowledge.<br><br>
+          I understand that providing <strong>false or misleading information</strong> may lead to the rejection or termination of my membership with Assets for Transformation Africa (AFTA).<br><br>
+          I commit to <strong>upholding the vision, mission, Constitution, Articles of Association, and values</strong> of AFTA and agree to abide by all rules and obligations of the organisation.
+        </p>
+        <div class="frow two">
+          <div class="fgroup" style="margin-bottom:0">
+            <label class="flabel">Full Name (Signature) <span class="req">*</span></label>
+            <input type="text" name="declaration_name" id="declaration-name" placeholder="Type your full name to sign" required>
+          </div>
+          <div class="fgroup" style="margin-bottom:0">
+            <label class="flabel">Date of Submission <span class="req">*</span></label>
+            <input type="date" name="submission_date" id="submission-date" required>
+          </div>
+        </div>
+      </div>
+      <div class="fdivider"></div>
+      <!-- Official Use -->
+      <div class="official-box">
+        <div class="official-tag">🔒 Section I — Official Use Only</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:20px">This section is completed by AFTA's Membership Committee. Leave blank.</p>
+        <div class="official-grid">
+          <div class="fgroup" style="margin-bottom:0"><label class="flabel">Application Received On</label><input type="text" disabled placeholder="DD / MM / YYYY" style="opacity:0.4;cursor:not-allowed"></div>
+          <div class="fgroup" style="margin-bottom:0"><label class="flabel">Approved by Executive Council On</label><input type="text" disabled placeholder="DD / MM / YYYY" style="opacity:0.4;cursor:not-allowed"></div>
+        </div>
+        <div style="margin-top:16px">
+          <label class="flabel">Recommendation</label>
+          <div class="cg inline" style="opacity:0.4;pointer-events:none">
+            <label class="ci rb4"><input type="radio" disabled><div class="rbox"><div class="rdot"></div></div><span class="ctext">Approved</span></label>
+            <label class="ci rb3"><input type="radio" disabled><div class="rbox"><div class="rdot"></div></div><span class="ctext">Deferred</span></label>
+            <label class="ci rb1"><input type="radio" disabled><div class="rbox"><div class="rdot"></div></div><span class="ctext">Rejected</span></label>
+          </div>
+        </div>
+        <div style="margin-top:16px;opacity:0.4">
+          <label class="flabel">Reasons / Notes</label>
+          <textarea disabled style="cursor:not-allowed;height:70px" placeholder="Notes from the Membership Committee..."></textarea>
+          <label class="flabel" style="margin-top:12px">Signature (Authorized Officer)</label>
+          <input type="text" disabled style="cursor:not-allowed" placeholder="Authorized Officer Signature">
+        </div>
+      </div>
+      <div class="fnav">
+        <button type="button" class="fbtn btn-prev" onclick="prevStep()">← Back</button>
+        <span class="step-ind">STEP 7 OF 7</span>
+        <button type="button" class="fbtn btn-submit" onclick="submitForm()">Submit Application ✦</button>
+      </div>
+    </div>
+  </div>
+
+</form>
+
+<!-- SUCCESS -->
+<div id="success-screen">
+  <div class="sicon">🌍</div>
+  <h2 class="stitle" style="background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Application Submitted!</h2>
+  <p class="ssub">Your application has been received and will be reviewed by the AFTA Membership Committee within <strong style="color:#fff">14 working days</strong>.</p>
+  <div class="sref" id="ref-num"></div>
+  <p style="color:var(--muted);font-size:0.88rem;margin-bottom:32px">A confirmation will be sent to your email. Questions? Contact <strong style="color:#fff">membership@afta-africa.org</strong></p>
+  <a href="index.html" class="btn-primary" style="margin-right:12px">← Back to Home</a>
+  <a href="involved.html" class="btn-outline">Explore More →</a>
+</div>
+
+</div><!-- /form-wrap -->
+
+<script src="afta-shell.js"></script>
+<script>
+let step = 0;
+
+// Set today's date
+document.getElementById('submission-date').valueAsDate = new Date();
+
+// Declaration name mirror
+document.getElementById('declaration-name').addEventListener('input', function(){
+  document.getElementById('decl-name').textContent = this.value || '[Your Name]';
+});
+document.querySelector('[name=full_name]').addEventListener('input', function(){
+  if (!document.getElementById('declaration-name').value) {
+    document.getElementById('decl-name').textContent = this.value || '[Your Name]';
+  }
+});
+
+// Checkbox / radio toggle
+document.querySelectorAll('.ci input[type=checkbox]').forEach(cb => {
+  cb.addEventListener('change', function(){
+    this.closest('.ci').classList.toggle('checked', this.checked);
+  });
+});
+document.querySelectorAll('.ci input[type=radio]').forEach(rb => {
+  rb.addEventListener('change', function(){
+    document.querySelectorAll(`input[name="${this.name}"]`).forEach(o => o.closest('.ci').classList.remove('checked'));
+    this.closest('.ci').classList.add('checked');
+  });
+});
+
+// Values max 3
+document.querySelectorAll('.vcheck').forEach(cb => {
+  cb.addEventListener('change', function(){
+    if (document.querySelectorAll('.vcheck:checked').length > 3) {
+      this.checked = false;
+      this.closest('.ci').classList.remove('checked');
+      toast('You can select up to 3 values');
+    }
+  });
+});
+
+// Conditional fields
+document.querySelectorAll('[name=other_org]').forEach(r => r.addEventListener('change', function(){
+  document.getElementById('other-org-div').style.display = this.value==='Yes'?'block':'none';
+}));
+document.querySelectorAll('[name=misconduct]').forEach(r => r.addEventListener('change', function(){
+  document.getElementById('misconduct-div').style.display = this.value==='Yes'?'block':'none';
+}));
+document.querySelectorAll('[name=conflict]').forEach(r => r.addEventListener('change', function(){
+  document.getElementById('conflict-div').style.display = this.value==='Yes'?'block':'none';
+}));
+
+function goToStep(s) { if(s<=step){ step=s; updateUI(); } }
+function nextStep() { if(step<6){ step++; updateUI(); window.scrollTo({top:0,behavior:'smooth'}); } }
+function prevStep() { if(step>0){ step--; updateUI(); window.scrollTo({top:0,behavior:'smooth'}); } }
+
+function updateUI() {
+  document.querySelectorAll('.section-panel').forEach((p,i) => p.classList.toggle('active', i===step));
+  document.querySelectorAll('.step').forEach((s,i) => {
+    s.classList.remove('active','done');
+    if(i===step) s.classList.add('active');
+    if(i<step) s.classList.add('done');
+  });
+}
+
+function submitForm() {
+  const name = document.getElementById('declaration-name').value.trim();
+  if(!name){ toast('Please type your full name as your declaration signature'); return; }
+  const ref = 'AFTA-' + new Date().getFullYear() + '-' + Math.floor(10000+Math.random()*90000);
+  document.getElementById('afta-form').style.display = 'none';
+  document.getElementById('stepper').closest('.stepper-wrap').style.display = 'none';
+  const sc = document.getElementById('success-screen');
+  sc.classList.add('on');
+  document.getElementById('ref-num').textContent = 'Reference No: ' + ref;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toast(msg) {
+  let t = document.getElementById('toast-msg');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'toast-msg';
+    t.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a1a2e;border:1px solid rgba(255,255,255,0.15);color:#fff;padding:12px 24px;border-radius:8px;font-size:0.88rem;font-family:DM Sans,sans-serif;transition:transform 0.3s ease;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.5)';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { t.style.transform = 'translateX(-50%) translateY(100px)'; }, 3000);
+}
+</script>
+</body>
+</html>

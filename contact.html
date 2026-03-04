@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – AFTA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="afta.css">
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="section-label">Get In Touch</div>
+  <h1>Contact <span class="rainbow-text">AFTA</span></h1>
+  <p>Ready to connect? Whether you're interested in our programs, want to partner with us, or have a media enquiry — we'd love to hear from you.</p>
+</div>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <!-- LEFT: Info -->
+      <div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <strong>Email</strong>
+            <span>info@afta-africa.org</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <strong>Membership</strong>
+            <span>membership@afta-africa.org</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span>+254 105883177</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Head Office</strong>
+            <span>kololo Business Hub, kampala, uganda</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🗓️</div>
+          <div>
+            <strong>Office Hours</strong>
+            <span>Mon–Fri: 8:00 AM – 6:00 PM EAT</span>
+          </div>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" class="social-icon" title="Twitter / X">𝕏</a>
+          <a href="#" class="social-icon" title="LinkedIn">in</a>
+          <a href="#" class="social-icon" title="Facebook">f</a>
+          <a href="#" class="social-icon" title="YouTube">▶</a>
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+        </div>
+
+        <div style="margin-top:32px;background:var(--card);border:1px solid var(--border);border-radius:12px;height:240px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.9rem;flex-direction:column;gap:8px">
+          <span style="font-size:2rem">📍</span>
+          <span>Westlands Business Hub, Nairobi, Kenya</span>
+          <span style="font-size:0.8rem;color:var(--muted)">[Google Map Integration Here]</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px">
+          <div class="section-label" style="margin-bottom:24px">Send Us a Message</div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone (Optional)</label>
+            <input type="tel" placeholder="+254 700 000 000">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select>
+              <option value="">— Select a subject —</option>
+              <option>General Inquiry</option>
+              <option>Program Information</option>
+              <option>Partnership Proposal</option>
+              <option>Volunteer / Mentorship</option>
+              <option>Media &amp; Press</option>
+              <option>Membership Application</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us how we can help..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;font-size:0.95rem;padding:16px" onclick="handleSubmit(this)">Send Message</button>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;text-align:center">We typically respond within 1–2 business days.</p>
+        </div>
+
+        <!-- Quick links -->
+        <div style="margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px">
+          <div class="section-label" style="margin-bottom:16px">Quick Actions</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="member.html" class="btn-outline" style="text-align:center;padding:12px 24px;font-size:0.85rem">📋 Apply for Membership</a>
+            <a href="involved.html" class="btn-outline" style="text-align:center;padding:12px 24px;font-size:0.85rem">🤝 Become a Partner</a>
+            <a href="events.html" class="btn-outline" style="text-align:center;padding:12px 24px;font-size:0.85rem">📅 View Upcoming Events</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="afta-shell.js"></script>
+<script>
+function handleSubmit(btn) {
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = 'linear-gradient(90deg,#4dff91,#00c8ff)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+    btn.disabled = false;
+  }, 4000);
+}
+</script>
+</body>
+</html>
